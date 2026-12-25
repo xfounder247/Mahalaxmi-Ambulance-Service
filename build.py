@@ -97,10 +97,11 @@ def write(path, content):
 def card(s, root=""):
     return f'<a class="scard" {sty(s)} href="{root}{svc_url(s)}"><div class="sart">{visual(s["slug"], s["name"], root)}</div><div class="sbody">{sic(s)}<h3>{E(s["name"])}</h3><p>{E(s["short"])}</p><span class="more">View full details</span></div></a>'
 
-def area_groups(root):
+def area_groups(root, limit=None):
     out = ""
     for region in REGION_INTRO:
         items = [a for a in AREAS if a[2]==region]
+        if limit: items = items[:limit]
         out += f'<div class="grp" id="{region.lower()}"><h3>{icon("pin")} {region}</h3>' + "".join(f'<a href="{root}{area_url(a)}"><b>{E(a[1])}</b><small>{E(", ".join(a[3][:2]))}</small></a>' for a in items) + "</div>"
     return out
 
@@ -141,7 +142,7 @@ def build():
 <tr><td>Chest pain or heart attack</td><td><a href="services/cardiac-ambulance.html">Cardiac ambulance</a></td></tr><tr><td>Sudden weakness or slurred speech</td><td><a href="services/stroke-emergency-ambulance.html">Stroke ambulance</a></td></tr>
 <tr><td>Stable but needs oxygen</td><td><a href="services/oxygen-supported-patient-transport.html">Oxygen and supported transport</a></td></tr><tr><td>Death at home or hospital</td><td><a href="services/home-freezer-box.html">Freezer box</a> or <a href="services/mobile-mortuary-van.html">mortuary van</a></td></tr></table></div></section>'''
     whyc = f'<section class="sec tint"><div class="wrap"><h2 class="c">Why families call us</h2>{why()}</div></section>'
-    areas = f'<section class="sec"><div class="wrap"><h2 class="c">Hospital areas we serve</h2><p class="sub c">One page for every major medical area in Delhi NCR.</p><div class="agrid">{area_groups("")}</div></div></section>'
+    areas = f'<section class="sec"><div class="wrap"><h2 class="c">Hospital areas we serve</h2><p class="sub c">One page for every major medical area in Delhi NCR.</p><div class="agrid">{area_groups("", 6)}</div><p class="c" style="margin-top:28px"><a class="btn red" href="areas.html">See all {len(AREAS)} areas</a></p></div></section>'
     faqs = [("Which areas do you cover?","All of Delhi NCR: Delhi, Gurugram, Noida, Greater Noida, Ghaziabad and Faridabad. We also go outstation."),("How fast can the ambulance reach me?","It depends on your location and traffic. We tell you the expected time on the call."),("Do you give charges before the trip?","Yes. Charges depend on distance and the type of ambulance, and we tell you before we start."),("Do you arrange funerals as well?","Yes. We provide freezer box, mortuary van and funeral arrangements."),("Can I book on WhatsApp?","Yes. Message us on WhatsApp or use the booking form on this website.")]
     faqs_html = f'<section class="sec tint"><div class="wrap narrow"><h2 class="c">Common questions</h2><div class="faq">{faq_html(faqs)}</div></div></section>'
     write("index.html", layout(f"Ambulance Service in Delhi NCR | ICU, Ventilator, Mortuary Van | {SHORT}",
