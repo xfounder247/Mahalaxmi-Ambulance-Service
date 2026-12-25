@@ -17,7 +17,7 @@ a{color:var(--red)}a:focus-visible,button:focus-visible,input:focus-visible,sele
 .top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:16px;padding:10px 0}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto;line-height:1.1}
-.logo b{display:block;font-family:"Bricolage Grotesque";font-size:1.45rem;font-weight:800;color:var(--red)}.logo small{font-size:.78rem;color:var(--slate)}
+.logo b{display:block;font-family:"Bricolage Grotesque";font-size:1.45rem;font-weight:800;color:var(--red)}.logo small{display:block;font-size:.78rem;color:var(--slate)}
 .mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff}
 .nav{display:flex;align-items:center;gap:22px}.nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500}.nav a:not(.btn):hover{color:var(--red)}
 .menu{display:none;background:var(--ink);border:0;border-radius:10px;width:46px;height:42px;padding:0;cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
@@ -103,5 +103,6 @@ footer{background:#08161f;color:#b6c8d6;padding:52px 0 20px}footer a{color:#e6ee
  .hero{padding:36px 0 44px}.btn.xl{width:100%}.hero-cta .btn{flex:1 1 100%}.chip{font-size:.8rem;padding:6px 10px 6px 8px}.c1{left:4px}.c2{right:4px}.c3{left:4px}.hide-s{display:none}
  .sec{padding:48px 0}.zig{padding:36px 0}.shero{padding:30px 0 36px}
 }
-@media(max-width:560px){.sgrid,.flow,.why,.trust .wrap,.facts .wrap{grid-template-columns:1fr}.logo small{display:none}.chip.c3{display:none}.book{padding:20px}.bar{gap:10px}}
+@media(max-width:560px){.sgrid,.flow,.why,.trust .wrap,.facts .wrap{grid-template-columns:1fr}.chip.c3{display:none}.book{padding:20px}.bar{gap:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.siren,.glow{animation:none}.btn,.scard{transition:none}}
+@media(max-width:560px){.logo b{font-size:1.25rem}.logo small{font-size:.68rem;line-height:1.15;max-width:190px}.mark{width:38px;height:38px}}
